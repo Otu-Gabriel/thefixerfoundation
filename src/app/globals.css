@@ -1,0 +1,54 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+body {
+  background: #fff;
+  color: #172033;
+}
+
+summary::-webkit-details-marker {
+  display: none;
+}
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-6xl px-4 sm:px-6;
+  }
+
+  .btn-primary {
+    @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-full bg-orange px-5 py-3 text-sm font-semibold text-white transition hover:bg-orange-deep disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  .btn-navy {
+    @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-full bg-navy px-5 py-3 text-sm font-semibold text-white transition hover:bg-navy-mid disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  .btn-line {
+    @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-full border border-navy/15 bg-white px-5 py-3 text-sm font-semibold text-navy transition hover:border-navy/40;
+  }
+
+  .btn-ghost {
+    @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-full border border-white/25 px-5 py-3 text-sm font-semibold text-white transition hover:bg-white/10;
+  }
+
+  .field {
+    @apply w-full rounded-2xl border border-line bg-white px-4 py-3 text-sm text-ink outline-none transition placeholder:text-muted/70 focus:border-orange focus:ring-4 focus:ring-orange/15;
+  }
+
+  .label {
+    @apply mb-1.5 block text-sm font-medium text-navy;
+  }
+
+  .admin-card {
+    @apply rounded-3xl border border-line bg-white p-5 shadow-sm;
+  }
+
+  .table-wrap {
+    @apply overflow-x-auto rounded-3xl border border-line bg-white;
+  }
+}
