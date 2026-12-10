@@ -35,16 +35,20 @@ export default async function SettingsPage() {
         <ImageField name="aboutImage" label="About image" defaultValue={row.aboutImage} />
         <AreaField label="About" name="about" defaultValue={row.about} rows={6} />
         <AreaField label="History" name="history" defaultValue={row.history} rows={5} />
-        <AreaField label="Mission" name="mission" defaultValue={row.mission} rows={3} />
-        <AreaField label="Vision" name="vision" defaultValue={row.vision} rows={3} />
-        <AreaField label="Impact introduction" name="impactIntro" defaultValue={row.impactIntro} rows={4} />
-        <AreaField label="Giving note" name="givingNote" defaultValue={row.givingNote} rows={3} />
+        <AreaField label="Mission" name="mission" defaultValue={row.mission} rows={4} />
+        <AreaField label="Vision" name="vision" defaultValue={row.vision} rows={4} />
+        <div className="rounded-2xl bg-sand p-4">
+          <h2 className="font-display text-2xl text-navy">Core values</h2>
+          <p className="mt-1 text-sm text-muted">The home page shows a short version. View more opens the full list under Our story on the About page.</p>
+        </div>
         {([0, 1, 2, 3] as const).map((index) => (
-          <div key={index} className="grid gap-4 rounded-2xl bg-sand p-4 sm:grid-cols-2">
-            <TextField label={`Value ${index + 1} title`} name={`valueTitle${index + 1}`} defaultValue={values[index]?.title ?? ""} />
-            <TextField label={`Value ${index + 1} text`} name={`valueText${index + 1}`} defaultValue={values[index]?.text ?? ""} />
+          <div key={index} className="grid gap-4 rounded-2xl border border-line p-4 sm:grid-cols-2">
+            <TextField label={`Core value ${index + 1} title`} name={`valueTitle${index + 1}`} defaultValue={values[index]?.title ?? ""} />
+            <TextField label={`Core value ${index + 1} text`} name={`valueText${index + 1}`} defaultValue={values[index]?.text ?? ""} />
           </div>
         ))}
+        <AreaField label="Impact introduction" name="impactIntro" defaultValue={row.impactIntro} rows={4} />
+        <AreaField label="Giving note" name="givingNote" defaultValue={row.givingNote} rows={3} />
         <div className="grid gap-4 sm:grid-cols-2">
           <TextField label="Facebook" name="facebook" defaultValue={row.facebook} />
           <TextField label="Instagram" name="instagram" defaultValue={row.instagram} />

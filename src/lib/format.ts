@@ -79,6 +79,19 @@ export function initials(name: string) {
     .join("");
 }
 
+export function excerptAtSentence(text: string, maxChars: number) {
+  const clean = text.replace(/\s+/g, " ").trim();
+  if (clean.length <= maxChars) return { text: clean, truncated: false };
+  const sample = clean.slice(0, maxChars + 1);
+  const sentenceEnd = Math.max(sample.lastIndexOf(". "), sample.lastIndexOf("! "), sample.lastIndexOf("? "));
+  if (sentenceEnd >= Math.floor(maxChars * 0.4)) {
+    return { text: clean.slice(0, sentenceEnd + 1), truncated: true };
+  }
+  const wordEnd = sample.lastIndexOf(" ");
+  const cut = wordEnd > 40 ? wordEnd : maxChars;
+  return { text: clean.slice(0, cut).trimEnd().replace(/[.,;:]+$/, ""), truncated: true };
+}
+
 export function paragraphs(text: string) {
   return text
     .split(/\n{2,}/)

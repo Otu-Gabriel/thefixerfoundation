@@ -4,7 +4,7 @@ import { BrandRule } from "@/components/logo";
 import { CampaignCard, ProgramCard } from "@/components/site/cards";
 import { SafeImage } from "@/components/site/safe-image";
 import { getHome, getSettings } from "@/lib/queries";
-import { formatDate, initials } from "@/lib/format";
+import { excerptAtSentence, formatDate, initials } from "@/lib/format";
 
 export default async function HomePage() {
   const [settings, home] = await Promise.all([getSettings(), getHome()]);
@@ -43,16 +43,17 @@ export default async function HomePage() {
 
       <section className="container-page py-16">
         <div className="grid gap-6 md:grid-cols-3">
-          {[
-            ["Mission", settings.mission],
-            ["Vision", settings.vision],
-            ["From East Legon", settings.address],
-          ].map(([title, text]) => (
-            <article key={title} className="rounded-3xl border border-line p-6">
-              <h2 className="font-display text-2xl text-navy">{title}</h2>
-              <p className="mt-3 text-sm leading-7 text-muted">{text}</p>
-            </article>
-          ))}
+          <ExcerptCard title="Mission" text={settings.mission} href="/about#mission" more="Learn more" />
+          <ExcerptCard title="Vision" text={settings.vision} href="/about#vision" more="Learn more" />
+          <ExcerptCard
+            title="Core values"
+            text={settings.values
+              .filter((value) => value.title || value.text)
+              .map((value) => (value.text ? `${value.title}. ${value.text}` : value.title))
+              .join(" ")}
+            href="/about#core-values"
+            more="View more"
+          />
         </div>
       </section>
 
@@ -197,5 +198,22 @@ export default async function HomePage() {
         </section>
       )}
     </>
+  );
+}
+
+function ExcerptCard({ title, text, href, more }: { title: string; text: string; href: string; more: string }) {
+  const clean = text.trim();
+  if (!clean) return null;
+  const excerpt = excerptAtSentence(clean, 150);
+  return (
+    <article className="rounded-3xl border border-line p-6">
+      <h2 className="font-display text-2xl text-navy">{title}</h2>
+      <p className="mt-3 text-sm leading-7 text-muted">
+        {excerpt.text}{" "}
+        <Link href={href} className="font-semibold text-orange-deep">
+          {excerpt.truncated ? `… ${more}` : more}
+        </Link>
+      </p>
+    </article>
   );
 }

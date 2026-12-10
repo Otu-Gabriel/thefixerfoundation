@@ -38,30 +38,30 @@ export default async function AboutPage() {
             </div>
           </article>
           <div className="grid gap-4">
-            <article className="rounded-3xl bg-white p-6">
+            <article id="mission" className="scroll-mt-28 rounded-3xl bg-white p-6">
               <h2 className="font-display text-2xl text-navy">Mission</h2>
-              <p className="mt-3 leading-7 text-muted">{settings.mission}</p>
+              <p className="mt-3 whitespace-pre-line leading-7 text-muted">{settings.mission}</p>
             </article>
-            <article className="rounded-3xl bg-navy p-6 text-white">
+            <article id="vision" className="scroll-mt-28 rounded-3xl bg-navy p-6 text-white">
               <h2 className="font-display text-2xl">Vision</h2>
-              <p className="mt-3 leading-7 text-white/75">{settings.vision}</p>
+              <p className="mt-3 whitespace-pre-line leading-7 text-white/75">{settings.vision}</p>
             </article>
           </div>
         </div>
-      </section>
-      {settings.values.length > 0 && (
-        <section className="container-page py-16">
-          <h2 className="font-display text-3xl text-navy">What we hold to</h2>
-          <div className="mt-8 grid gap-4 sm:grid-cols-2">
-            {settings.values.map((value) => (
-              <article key={value.title} className="rounded-3xl border border-line p-6">
-                <h3 className="font-display text-2xl text-navy">{value.title}</h3>
-                <p className="mt-2 text-sm leading-7 text-muted">{value.text}</p>
-              </article>
-            ))}
+        {settings.values.length > 0 && (
+          <div id="core-values" className="container-page mt-14 scroll-mt-28">
+            <h2 className="font-display text-3xl text-navy">Core values</h2>
+            <div className="mt-8 grid gap-4 sm:grid-cols-2">
+              {settings.values.map((value) => (
+                <article key={value.title} className="rounded-3xl bg-white p-6">
+                  <h3 className="font-display text-2xl text-navy">{value.title}</h3>
+                  <p className="mt-2 whitespace-pre-line text-sm leading-7 text-muted">{value.text}</p>
+                </article>
+              ))}
+            </div>
           </div>
-        </section>
-      )}
+        )}
+      </section>
       {team.length > 0 && (
         <section className="bg-sand py-16">
           <div className="container-page">
