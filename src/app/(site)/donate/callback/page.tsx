@@ -14,7 +14,7 @@ export default async function CallbackPage({ searchParams }: { searchParams: Pro
     <section className="container-page py-20">
       <div className="mx-auto max-w-lg rounded-3xl border border-line bg-white p-8 shadow-card">
         <p className="text-xs font-semibold uppercase tracking-[0.18em] text-orange">{result.ok ? "Gift received" : "Not completed"}</p>
-        <h1 className="mt-3 font-display text-4xl text-navy">{result.ok ? "Thank you" : "Payment not finished"}</h1>
+        <h1 className="mt-3 font-display text-3xl text-navy">{result.ok ? "Thank you" : "Payment not finished"}</h1>
         {result.ok ? (
           <dl className="mt-6 space-y-3 text-sm">
             <div className="flex justify-between gap-4">

@@ -38,7 +38,7 @@ export default async function EventsPage({ searchParams }: { searchParams: Promi
       <PageHero eyebrow="Events" title="Show up" description="Workshops, health days, and open hours. Times are in Ghana." />
       <section className="container-page py-14">
         <div className="flex items-center justify-between gap-4">
-          <h2 className="font-display text-3xl text-navy">{label}</h2>
+          <h2 className="font-display text-2xl text-navy">{label}</h2>
           <div className="flex gap-2">
             <Link className="btn-line px-4 py-2" href={`/events?month=${monthKey(prev)}`}>
               Previous
@@ -68,9 +68,9 @@ export default async function EventsPage({ searchParams }: { searchParams: Promi
         <div className="mt-8 grid gap-4">
           {events.length === 0 && <p className="text-muted">Nothing is scheduled this month.</p>}
           {events.map((event) => (
-            <Link key={event.id} href={`/events/${event.slug}`} className="rounded-3xl border border-line p-5 hover:border-orange">
+            <Link key={event.id} href={`/events/${event.slug}`} className="rounded-2xl border border-line p-4 hover:border-orange">
               <p className="text-sm text-orange-deep">{formatWhen(event.startsAt)}</p>
-              <h3 className="mt-1 font-display text-2xl text-navy">{event.title}</h3>
+              <h3 className="mt-1 font-display text-lg text-navy">{event.title}</h3>
               <p className="mt-2 text-sm text-muted">{event.summary}</p>
               <p className="mt-2 text-sm font-medium text-navy">{event.location}</p>
             </Link>

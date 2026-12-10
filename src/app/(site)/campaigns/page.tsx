@@ -12,7 +12,7 @@ export default async function CampaignsPage() {
   return (
     <>
       <PageHero eyebrow="Campaigns" title="Appeals you can fund directly" description="Each bar is filled only by gifts Paystack or the finance team have marked as received." />
-      <section className="container-page grid gap-6 py-14 md:grid-cols-2">
+      <section className="container-page grid gap-4 py-14 md:grid-cols-2 lg:grid-cols-3">
         {campaigns.map((campaign) => (
           <CampaignCard key={campaign.id} campaign={campaign} raised={raised[campaign.id] ?? 0} />
         ))}

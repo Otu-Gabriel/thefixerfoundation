@@ -39,7 +39,7 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
           {groups.map(([label, items]) =>
             items.length ? (
               <div key={label}>
-                <h2 className="font-display text-2xl text-navy">{label}</h2>
+                <h2 className="font-display text-xl text-navy">{label}</h2>
                 <ul className="mt-3 space-y-2">
                   {items.map((item) => (
                     <li key={item.href + item.title}>

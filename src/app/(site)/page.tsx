@@ -17,7 +17,7 @@ export default async function HomePage() {
         <div className="container-page grid items-center gap-10 py-14 lg:grid-cols-[1.05fr_0.95fr] lg:py-20">
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.22em] text-orange">{settings.heroEyebrow}</p>
-            <h1 className="mt-4 font-display text-5xl leading-[1.05] text-navy sm:text-6xl">{settings.heroTitle}</h1>
+            <h1 className="mt-3 font-display text-4xl leading-tight text-navy sm:text-5xl">{settings.heroTitle}</h1>
             <BrandRule className="mt-6 w-40" />
             <p className="mt-6 max-w-xl text-lg leading-8 text-muted">{settings.heroSubtitle}</p>
             <div className="mt-8 flex flex-wrap gap-3">
@@ -63,13 +63,13 @@ export default async function HomePage() {
             <div className="flex flex-wrap items-end justify-between gap-4">
               <div>
                 <p className="text-xs font-semibold uppercase tracking-[0.18em] text-orange">Programs</p>
-                <h2 className="mt-2 font-display text-4xl text-navy">Where the work happens</h2>
+                <h2 className="mt-2 font-display text-3xl text-navy">Where the work happens</h2>
               </div>
               <Link href="/programs" className="inline-flex items-center gap-2 text-sm font-semibold text-navy">
                 All programs <ArrowRight className="h-4 w-4" />
               </Link>
             </div>
-            <div className="mt-8 grid gap-6 md:grid-cols-2">
+            <div className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
               {home.programs.map((program) => (
                 <ProgramCard key={program.id} program={program} />
               ))}
@@ -83,7 +83,7 @@ export default async function HomePage() {
           <div className="container-page grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
             {home.stats.map((stat) => (
               <div key={stat.id}>
-                <p className="font-display text-4xl text-orange">
+                <p className="font-display text-3xl text-orange">
                   {stat.value}
                   {stat.suffix}
                 </p>
@@ -101,7 +101,7 @@ export default async function HomePage() {
           </div>
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.18em] text-orange">Story</p>
-            <h2 className="mt-2 font-display text-4xl text-navy">{story.title}</h2>
+            <h2 className="mt-2 font-display text-3xl text-navy">{story.title}</h2>
             <p className="mt-4 leading-8 text-muted">{story.excerpt}</p>
             <Link href={`/stories/${story.slug}`} className="btn-navy mt-6">
               Read the story
@@ -114,12 +114,12 @@ export default async function HomePage() {
         <section className="bg-sand py-16">
           <div className="container-page">
             <div className="flex items-end justify-between gap-4">
-              <h2 className="font-display text-4xl text-navy">Open appeals</h2>
+              <h2 className="font-display text-3xl text-navy">Open appeals</h2>
               <Link href="/campaigns" className="text-sm font-semibold text-navy">
                 All campaigns
               </Link>
             </div>
-            <div className="mt-8 grid gap-6 md:grid-cols-2">
+            <div className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
               {home.campaigns.map((campaign) => (
                 <CampaignCard key={campaign.id} campaign={campaign} raised={home.raised[campaign.id] ?? 0} />
               ))}
@@ -134,8 +134,8 @@ export default async function HomePage() {
           ["Volunteer", "Bring a Saturday, a skill, or a steady hour.", "/volunteer"],
           ["Partner", "Bring your organisation alongside the work.", "/partners"],
         ].map(([title, text, href]) => (
-          <Link key={title} href={href} className="rounded-3xl border border-line p-6 transition hover:-translate-y-0.5 hover:shadow-card">
-            <h2 className="font-display text-3xl text-navy">{title}</h2>
+          <Link key={title} href={href} className="rounded-2xl border border-line p-4 transition hover:-translate-y-0.5 hover:shadow-card">
+            <h2 className="font-display text-2xl text-navy">{title}</h2>
             <p className="mt-3 text-sm leading-7 text-muted">{text}</p>
             <span className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-orange-deep">
               Start <ArrowRight className="h-4 w-4" />
@@ -147,7 +147,7 @@ export default async function HomePage() {
       {home.events.length > 0 && (
         <section className="bg-navy py-16 text-white">
           <div className="container-page">
-            <h2 className="font-display text-4xl">Coming up</h2>
+            <h2 className="font-display text-3xl">Coming up</h2>
             <div className="mt-8 grid gap-4">
               {home.events.map((event) => (
                 <Link key={event.id} href={`/events/${event.slug}`} className="grid gap-2 rounded-3xl border border-white/10 px-5 py-4 sm:grid-cols-[180px_1fr] hover:bg-white/5">
@@ -165,11 +165,11 @@ export default async function HomePage() {
 
       {home.testimonials.length > 0 && (
         <section className="container-page py-16">
-          <h2 className="font-display text-4xl text-navy">What people say</h2>
-          <div className="mt-8 grid gap-6 lg:grid-cols-3">
+          <h2 className="font-display text-3xl text-navy">What people say</h2>
+          <div className="mt-8 grid gap-4 lg:grid-cols-3">
             {home.testimonials.map((item) => (
-              <figure key={item.id} className="rounded-3xl bg-sand p-6">
-                <blockquote className="font-display text-xl leading-8 text-navy">“{item.quote}”</blockquote>
+              <figure key={item.id} className="rounded-2xl bg-sand p-4">
+                <blockquote className="font-display text-lg leading-7 text-navy">“{item.quote}”</blockquote>
                 <figcaption className="mt-5 flex items-center gap-3 text-sm">
                   <span className="grid h-10 w-10 place-items-center rounded-full bg-navy text-xs font-semibold text-white">{initials(item.name)}</span>
                   <span>
@@ -206,8 +206,8 @@ function ExcerptCard({ title, text, href, more }: { title: string; text: string;
   if (!clean) return null;
   const excerpt = excerptAtSentence(clean, 150);
   return (
-    <article className="rounded-3xl border border-line p-6">
-      <h2 className="font-display text-2xl text-navy">{title}</h2>
+    <article className="rounded-2xl border border-line p-4">
+      <h2 className="font-display text-xl text-navy">{title}</h2>
       <p className="mt-3 text-sm leading-7 text-muted">
         {excerpt.text}{" "}
         <Link href={href} className="font-semibold text-orange-deep">

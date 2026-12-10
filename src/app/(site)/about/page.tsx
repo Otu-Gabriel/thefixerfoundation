@@ -23,7 +23,7 @@ export default async function AboutPage() {
           <SafeImage src={settings.aboutImage} alt="" />
         </div>
         <div>
-          <h2 className="font-display text-3xl text-navy">Who we are</h2>
+          <h2 className="font-display text-2xl text-navy">Who we are</h2>
           <div className="mt-4">
             <Prose text={settings.about} />
           </div>
@@ -32,29 +32,29 @@ export default async function AboutPage() {
       <section className="bg-sand py-16">
         <div className="container-page grid gap-8 lg:grid-cols-2">
           <article>
-            <h2 className="font-display text-3xl text-navy">Our story</h2>
+            <h2 className="font-display text-2xl text-navy">Our story</h2>
             <div className="mt-4">
               <Prose text={settings.history} />
             </div>
           </article>
           <div className="grid gap-4">
-            <article id="mission" className="scroll-mt-28 rounded-3xl bg-white p-6">
-              <h2 className="font-display text-2xl text-navy">Mission</h2>
+            <article id="mission" className="scroll-mt-28 rounded-2xl bg-white p-4">
+              <h2 className="font-display text-xl text-navy">Mission</h2>
               <p className="mt-3 whitespace-pre-line leading-7 text-muted">{settings.mission}</p>
             </article>
-            <article id="vision" className="scroll-mt-28 rounded-3xl bg-navy p-6 text-white">
-              <h2 className="font-display text-2xl">Vision</h2>
+            <article id="vision" className="scroll-mt-28 rounded-2xl bg-navy p-4 text-white">
+              <h2 className="font-display text-xl">Vision</h2>
               <p className="mt-3 whitespace-pre-line leading-7 text-white/75">{settings.vision}</p>
             </article>
           </div>
         </div>
         {settings.values.length > 0 && (
           <div id="core-values" className="container-page mt-14 scroll-mt-28">
-            <h2 className="font-display text-3xl text-navy">Core values</h2>
+            <h2 className="font-display text-2xl text-navy">Core values</h2>
             <div className="mt-8 grid gap-4 sm:grid-cols-2">
               {settings.values.map((value) => (
-                <article key={value.title} className="rounded-3xl bg-white p-6">
-                  <h3 className="font-display text-2xl text-navy">{value.title}</h3>
+                <article key={value.title} className="rounded-2xl bg-white p-4">
+                  <h3 className="font-display text-lg text-navy">{value.title}</h3>
                   <p className="mt-2 whitespace-pre-line text-sm leading-7 text-muted">{value.text}</p>
                 </article>
               ))}
@@ -66,7 +66,7 @@ export default async function AboutPage() {
         <section className="bg-sand py-16">
           <div className="container-page">
             <div className="flex items-end justify-between">
-              <h2 className="font-display text-3xl text-navy">People</h2>
+              <h2 className="font-display text-2xl text-navy">People</h2>
               <Link href="/team" className="text-sm font-semibold text-navy">
                 Full team
               </Link>

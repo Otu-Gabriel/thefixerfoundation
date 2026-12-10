@@ -35,7 +35,7 @@ export default async function ContactPage() {
             className="mt-6 h-72 w-full rounded-3xl border border-line"
             src="https://www.openstreetmap.org/export/embed.html?bbox=-0.18%2C5.62%2C-0.14%2C5.65&layer=mapnik&marker=5.636%2C-0.16"
           />
-          <div className="mt-6 rounded-3xl bg-sand p-6 text-sm leading-7 text-muted">
+          <div className="mt-6 rounded-2xl bg-sand p-4 text-sm leading-7 text-muted">
             <p>Office conversations are welcome on weekdays. For programme visits, write first so a staff member can meet you.</p>
           </div>
         </div>

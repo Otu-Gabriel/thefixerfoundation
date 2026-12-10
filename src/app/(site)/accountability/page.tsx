@@ -59,9 +59,9 @@ export default async function AccountabilityPage({ searchParams }: { searchParam
             ["Expense", formatMoney(expense)],
             ["Balance", formatMoney(income - expense)],
           ].map(([label, value]) => (
-            <article key={label} className="rounded-3xl bg-navy p-6 text-white">
+            <article key={label} className="rounded-2xl bg-navy p-4 text-white">
               <p className="text-sm text-white/70">{label}</p>
-              <p className="mt-2 font-display text-3xl text-orange">{value}</p>
+              <p className="mt-1 font-display text-2xl text-orange">{value}</p>
             </article>
           ))}
         </div>
@@ -110,7 +110,7 @@ export default async function AccountabilityPage({ searchParams }: { searchParam
             </tbody>
           </table>
         </div>
-        <h2 className="mt-14 font-display text-3xl text-navy">Gifts received</h2>
+        <h2 className="mt-14 font-display text-2xl text-navy">Gifts received</h2>
         <div className="table-wrap mt-4">
           <table className="min-w-full text-sm">
             <thead className="bg-sand text-left text-xs uppercase tracking-wide text-muted">
@@ -136,9 +136,9 @@ export default async function AccountabilityPage({ searchParams }: { searchParam
         {reports.length > 0 && (
           <div className="mt-14 grid gap-4 md:grid-cols-2">
             {reports.map((report) => (
-              <article key={report.id} className="rounded-3xl border border-line p-6">
+              <article key={report.id} className="rounded-2xl border border-line p-4">
                 <p className="text-sm text-orange-deep">{report.year}</p>
-                <h2 className="mt-1 font-display text-2xl text-navy">{report.title}</h2>
+                <h2 className="mt-1 font-display text-lg text-navy">{report.title}</h2>
                 <p className="mt-3 text-sm leading-7 text-muted">{report.summary}</p>
                 {report.fileUrl && (
                   <a href={report.fileUrl} className="mt-4 inline-block text-sm font-semibold text-navy" target="_blank" rel="noreferrer">

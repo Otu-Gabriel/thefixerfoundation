@@ -31,8 +31,8 @@ export default async function CampaignPage({ params }: { params: Promise<{ slug:
           </div>
           <Prose text={campaign.body} />
         </div>
-        <aside className="h-fit rounded-3xl border border-line p-6">
-          <p className="font-display text-4xl text-navy">{pct}%</p>
+        <aside className="h-fit rounded-2xl border border-line p-4">
+          <p className="font-display text-3xl text-navy">{pct}%</p>
           <p className="mt-2 text-sm text-muted">
             {formatMoney(raised)} raised of {formatMoney(campaign.goalAmount)}
           </p>

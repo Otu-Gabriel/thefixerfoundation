@@ -21,8 +21,8 @@ export default async function ImpactPage() {
       <section className="container-page py-14">
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {stats.map((stat) => (
-            <article key={stat.id} className="rounded-3xl bg-navy p-6 text-white">
-              <p className="font-display text-4xl text-orange">
+            <article key={stat.id} className="rounded-2xl bg-navy p-4 text-white">
+              <p className="font-display text-3xl text-orange">
                 {stat.value}
                 {stat.suffix}
               </p>

@@ -17,7 +17,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
     return (
       <main className="mx-auto max-w-xl px-4 py-20">
         <p className="text-xs font-semibold uppercase tracking-[0.18em] text-orange">Setup</p>
-        <h1 className="mt-3 font-display text-4xl text-navy">The database is not ready</h1>
+        <h1 className="mt-3 font-display text-3xl text-navy">The database is not ready</h1>
         <p className="mt-4 leading-7 text-muted">
           Check <code>DATABASE_URL</code> in <code>.env</code>, then run <code>npx prisma db push</code> and <code>npx prisma db seed</code>.
         </p>

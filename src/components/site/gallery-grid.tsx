@@ -21,11 +21,11 @@ export function GalleryGrid({ images }: { images: Photo[] }) {
     <>
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {images.map((image, index) => (
-          <button key={image.id} type="button" onClick={() => setActive(index)} className="overflow-hidden rounded-3xl text-left">
-            <div className="relative aspect-[4/3]">
+          <button key={image.id} type="button" onClick={() => setActive(index)} className="overflow-hidden rounded-2xl text-left">
+            <div className="relative aspect-[16/10]">
               <SafeImage src={image.image} alt={image.title} />
             </div>
-            <p className="mt-3 font-medium text-navy">{image.title}</p>
+            <p className="mt-2 text-sm font-medium text-navy">{image.title}</p>
             {image.caption && <p className="text-sm text-muted">{image.caption}</p>}
           </button>
         ))}

@@ -59,8 +59,8 @@ export function DonateForm({
   }
 
   return (
-    <form onSubmit={onSubmit} className="rounded-3xl border border-line bg-white p-6 shadow-card">
-      <h2 className="font-display text-3xl text-navy">Give in cedis</h2>
+    <form onSubmit={onSubmit} className="rounded-2xl border border-line bg-white p-5 shadow-card">
+      <h2 className="font-display text-2xl text-navy">Give in cedis</h2>
       <p className="mt-2 text-sm leading-6 text-muted">{note}</p>
       <div className="mt-5 grid grid-cols-3 gap-2 sm:grid-cols-5">
         {presets.map((value) => (

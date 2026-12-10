@@ -12,9 +12,9 @@ export default async function PartnersPage() {
       <PageHero eyebrow="Partners" title="Work with us" description="Companies, schools, and churches already sit beside this work. There is room for more." />
       <section className="container-page grid gap-4 py-14 md:grid-cols-2">
         {partners.map((partner) => (
-          <article key={partner.id} className="rounded-3xl border border-line p-6">
+          <article key={partner.id} className="rounded-2xl border border-line p-4">
             <p className="text-xs font-semibold uppercase tracking-[0.16em] text-orange">{partner.tier}</p>
-            <h2 className="mt-2 font-display text-3xl text-navy">{partner.name}</h2>
+            <h2 className="mt-1.5 font-display text-lg text-navy">{partner.name}</h2>
             <p className="mt-3 text-sm leading-7 text-muted">{partner.summary}</p>
             {partner.website && (
               <a href={partner.website} className="mt-4 inline-block text-sm font-semibold text-navy" target="_blank" rel="noreferrer">
