@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Menu, Search, X } from "lucide-react";
 import { Logo } from "@/components/logo";
 import { PublicSettings } from "@/lib/settings";
@@ -34,7 +34,23 @@ function active(path: string, href: string) {
 export function Header({ settings }: { settings: PublicSettings }) {
   const path = usePathname();
   const [open, setOpen] = useState(false);
+  const [involveOpen, setInvolveOpen] = useState(false);
+  const involveRef = useRef<HTMLDivElement>(null);
   const phone = settings.phones[0];
+
+  useEffect(() => {
+    setOpen(false);
+    setInvolveOpen(false);
+  }, [path]);
+
+  useEffect(() => {
+    if (!involveOpen) return;
+    function onPointerDown(event: MouseEvent) {
+      if (!involveRef.current?.contains(event.target as Node)) setInvolveOpen(false);
+    }
+    document.addEventListener("mousedown", onPointerDown);
+    return () => document.removeEventListener("mousedown", onPointerDown);
+  }, [involveOpen]);
 
   return (
     <header className="sticky top-0 z-40">
@@ -58,7 +74,7 @@ export function Header({ settings }: { settings: PublicSettings }) {
           <Link href="/" aria-label="The Fixer Foundation home" onClick={() => setOpen(false)}>
             <Logo compact />
           </Link>
-          <nav className="ml-auto hidden items-center gap-5 xl:flex">
+          <nav className="ml-auto hidden items-center gap-x-3 whitespace-nowrap lg:flex xl:gap-x-4">
             {links.map((link) => (
               <Link
                 key={link.href}
@@ -68,30 +84,45 @@ export function Header({ settings }: { settings: PublicSettings }) {
                 {link.label}
               </Link>
             ))}
-            <details className="relative">
-              <summary className="cursor-pointer list-none text-sm font-medium text-navy">Involve</summary>
-              <div className="absolute right-0 top-8 w-48 rounded-2xl border border-line bg-white p-2 shadow-card">
-                {more.map((link) => (
-                  <Link key={link.href} href={link.href} className="block rounded-xl px-3 py-2 text-sm text-navy hover:bg-sand">
-                    {link.label}
-                  </Link>
-                ))}
-              </div>
-            </details>
-            <form action="/search" className="relative">
+            <div className="relative" ref={involveRef}>
+              <button
+                type="button"
+                className="text-sm font-medium text-navy"
+                aria-expanded={involveOpen}
+                aria-haspopup="true"
+                onClick={() => setInvolveOpen((value) => !value)}
+              >
+                Involve
+              </button>
+              {involveOpen && (
+                <div className="absolute right-0 top-8 z-50 w-48 rounded-2xl border border-line bg-white p-2 shadow-card">
+                  {more.map((link) => (
+                    <Link
+                      key={link.href}
+                      href={link.href}
+                      onClick={() => setInvolveOpen(false)}
+                      className="block rounded-xl px-3 py-2 text-sm text-navy hover:bg-sand"
+                    >
+                      {link.label}
+                    </Link>
+                  ))}
+                </div>
+              )}
+            </div>
+            <form action="/search" className="relative hidden xl:block">
               <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted" />
-              <input name="q" placeholder="Search" aria-label="Search the site" className="w-36 rounded-full border border-line py-2 pl-9 pr-3 text-sm outline-none focus:border-orange" />
+              <input name="q" placeholder="Search" aria-label="Search the site" className="w-32 rounded-full border border-line py-2 pl-9 pr-3 text-sm outline-none focus:border-orange" />
             </form>
           </nav>
-          <Link href="/donate" className="btn-primary ml-auto px-4 py-2 xl:ml-0">
+          <Link href="/donate" className="btn-primary ml-auto px-4 py-2 lg:ml-0">
             Donate
           </Link>
-          <button className="rounded-full border border-line p-2 xl:hidden" aria-label={open ? "Close menu" : "Open menu"} onClick={() => setOpen((value) => !value)}>
+          <button className="rounded-full border border-line p-2 lg:hidden" aria-label={open ? "Close menu" : "Open menu"} onClick={() => setOpen((value) => !value)}>
             {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
         </div>
         {open && (
-          <div className="border-t border-line bg-white xl:hidden">
+          <div className="border-t border-line bg-white lg:hidden">
             <div className="container-page grid gap-1 py-3">
               <form action="/search" className="mb-2">
                 <input name="q" placeholder="Search the site" aria-label="Search the site" className="field" />
