@@ -23,9 +23,8 @@ export async function campaignTotals(ids: string[]) {
 export async function getHome() {
   const [programs, stats, story, events, testimonials, partners, campaigns] = await Promise.all([
     prisma.program.findMany({
-      where: { status: "PUBLISHED" },
-      orderBy: [{ featured: "desc" }, { sortOrder: "asc" }],
-      take: 4,
+      where: { status: "PUBLISHED", featured: true },
+      orderBy: { sortOrder: "asc" },
     }),
     prisma.impactStat.findMany({ orderBy: { sortOrder: "asc" } }),
     prisma.story.findFirst({ where: { status: "PUBLISHED" }, orderBy: [{ featured: "desc" }, { publishedAt: "desc" }] }),
