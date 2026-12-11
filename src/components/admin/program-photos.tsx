@@ -31,7 +31,7 @@ export function ProgramPhotos({ initial = [] }: { initial?: Photo[] }) {
   return (
     <div>
       <span className="label">More photos</span>
-      <p className="mb-2 text-xs text-muted">Shown with the main photo on the public program page. Upload several at once.</p>
+      <p className="mb-2 text-xs text-muted">Shown with the main photo on the public page. Upload several at once.</p>
       <input type="hidden" name="photos" value={JSON.stringify(photos)} />
       {photos.length > 0 && (
         <ul className="mb-3 grid gap-3 sm:grid-cols-2">

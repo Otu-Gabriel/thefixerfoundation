@@ -201,6 +201,7 @@ export async function saveCampaign(_state: ActionState, fd: FormData): Promise<A
   const id = str(fd, "id");
   const title = str(fd, "title");
   const goalAmount = cedisToPesewas(Number(str(fd, "goalCedis")));
+  const photos = photosOf(str(fd, "photos"));
   if (!title || !str(fd, "summary") || !str(fd, "image") || goalAmount < 100) return { error: "Title, summary, image, and a goal of at least GHS 1 are required." };
   const slug = await uniqueSlug("campaign", str(fd, "slug") || title, id || undefined);
   const data = {
@@ -213,7 +214,16 @@ export async function saveCampaign(_state: ActionState, fd: FormData): Promise<A
     status: statusOf(str(fd, "status")),
     endsAt: str(fd, "endsAt") ? fromAccraInput(str(fd, "endsAt")) : null,
   };
-  const saved = id ? await prisma.campaign.update({ where: { id }, data }) : await prisma.campaign.create({ data });
+  const saved = await prisma.$transaction(async (tx) => {
+    const row = id ? await tx.campaign.update({ where: { id }, data }) : await tx.campaign.create({ data });
+    await tx.campaignImage.deleteMany({ where: { campaignId: row.id } });
+    if (photos.length) {
+      await tx.campaignImage.createMany({
+        data: photos.map((photo, index) => ({ campaignId: row.id, image: photo.image, caption: photo.caption, sortOrder: index })),
+      });
+    }
+    return row;
+  });
   await logAudit(user, id ? "update" : "create", "Campaign", saved.id, title);
   touch();
   redirect("/admin/campaigns");

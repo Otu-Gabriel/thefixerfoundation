@@ -182,7 +182,17 @@ model Campaign {
   status     PublishStatus @default(PUBLISHED)
   endsAt     DateTime?
   donations  Donation[]
+  images     CampaignImage[]
   createdAt  DateTime      @default(now())
+}
+
+model CampaignImage {
+  id         String   @id @default(cuid())
+  campaignId String
+  campaign   Campaign @relation(fields: [campaignId], references: [id], onDelete: Cascade)
+  image      String
+  caption    String   @default("")
+  sortOrder  Int      @default(0)
 }
 
 model Donation {

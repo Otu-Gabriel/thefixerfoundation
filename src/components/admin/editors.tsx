@@ -1,4 +1,4 @@
-import type { Campaign, Event, Program, ProgramImage, Story, TeamMember } from "@prisma/client";
+import type { Campaign, CampaignImage, Event, Program, ProgramImage, Story, TeamMember } from "@prisma/client";
 import { Editor } from "@/components/admin/editor";
 import { ImageField } from "@/components/admin/image-field";
 import { ProgramPhotos } from "@/components/admin/program-photos";
@@ -66,7 +66,7 @@ export function EventEditor({ item }: { item?: Event | null }) {
   );
 }
 
-export function CampaignEditor({ item }: { item?: Campaign | null }) {
+export function CampaignEditor({ item }: { item?: (Campaign & { images?: CampaignImage[] }) | null }) {
   return (
     <Editor action={saveCampaign}>
       <input type="hidden" name="id" value={item?.id ?? ""} />
@@ -74,7 +74,8 @@ export function CampaignEditor({ item }: { item?: Campaign | null }) {
       <TextField label="Link name" name="slug" defaultValue={item?.slug} />
       <TextField label="Summary" name="summary" defaultValue={item?.summary} required />
       <AreaField label="Body" name="body" defaultValue={item?.body} rows={6} />
-      <ImageField name="image" defaultValue={item?.image ?? ""} />
+      <ImageField name="image" label="Main photo" defaultValue={item?.image ?? ""} />
+      <ProgramPhotos initial={(item?.images ?? []).map((photo) => ({ url: photo.image, caption: photo.caption }))} />
       <div className="grid gap-4 sm:grid-cols-2">
         <TextField label="Goal (GHS)" name="goalCedis" defaultValue={item ? pesewasToCedisInput(item.goalAmount) : ""} required />
         <TextField label="Closes" name="endsAt" type="datetime-local" defaultValue={item?.endsAt ? toAccraInput(item.endsAt) : ""} />

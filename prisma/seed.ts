@@ -33,6 +33,7 @@ async function main() {
   await prisma.story.deleteMany();
   await prisma.programImage.deleteMany();
   await prisma.program.deleteMany();
+  await prisma.campaignImage.deleteMany();
   await prisma.campaign.deleteMany();
   await prisma.teamMember.deleteMany();
   await prisma.siteSetting.deleteMany();
