@@ -6,7 +6,10 @@ import { prisma } from "@/lib/prisma";
 
 export default async function EditProgram({ params }: { params: Promise<{ id: string }> }) {
   await requireUser(["ADMIN", "EDITOR"]);
-  const item = await prisma.program.findUnique({ where: { id: (await params).id } });
+  const item = await prisma.program.findUnique({
+    where: { id: (await params).id },
+    include: { images: { orderBy: { sortOrder: "asc" } } },
+  });
   if (!item) notFound();
   return (
     <div>

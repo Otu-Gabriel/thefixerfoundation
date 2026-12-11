@@ -31,6 +31,7 @@ async function main() {
   await prisma.impactStat.deleteMany();
   await prisma.event.deleteMany();
   await prisma.story.deleteMany();
+  await prisma.programImage.deleteMany();
   await prisma.program.deleteMany();
   await prisma.campaign.deleteMany();
   await prisma.teamMember.deleteMany();
@@ -161,6 +162,23 @@ async function main() {
         sortOrder: 4,
       },
     ],
+  });
+
+  const seededPrograms = await prisma.program.findMany();
+  const extraPhotos: Record<string, string[]> = {
+    "youth-skills-lab": [img.circle, img.hands, img.class],
+    "school-support": [img.class, img.community],
+    "community-health-days": [img.hands, img.community],
+    "livelihood-starter-grants": [img.circle, img.community],
+  };
+  await prisma.programImage.createMany({
+    data: seededPrograms.flatMap((program) =>
+      (extraPhotos[program.slug] ?? []).map((image, index) => ({
+        programId: program.id,
+        image,
+        sortOrder: index,
+      })),
+    ),
   });
 
   await prisma.story.createMany({

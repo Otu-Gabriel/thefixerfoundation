@@ -11,6 +11,25 @@ import { prisma } from "@/lib/prisma";
 import { asValues } from "@/lib/settings";
 import { uniqueSlug } from "@/lib/slug";
 
+function photosOf(value: string) {
+  try {
+    const raw = JSON.parse(value || "[]") as unknown;
+    if (!Array.isArray(raw)) return [];
+    return raw
+      .map((item) => {
+        const photo = item as { url?: unknown; caption?: unknown };
+        return {
+          image: typeof photo.url === "string" ? photo.url.trim() : "",
+          caption: typeof photo.caption === "string" ? photo.caption.trim().slice(0, 180) : "",
+        };
+      })
+      .filter((photo) => photo.image.startsWith("https://"))
+      .slice(0, 24);
+  } catch {
+    return [];
+  }
+}
+
 function statusOf(value: string): PublishStatus {
   return value === "DRAFT" ? "DRAFT" : "PUBLISHED";
 }
@@ -74,6 +93,7 @@ export async function saveProgram(_state: ActionState, fd: FormData): Promise<Ac
   const summary = str(fd, "summary");
   const body = str(fd, "body");
   const image = str(fd, "image");
+  const photos = photosOf(str(fd, "photos"));
   if (!title || !summary || !body || !image) return { error: "Title, summary, body, and image are required." };
   const slug = await uniqueSlug("program", str(fd, "slug") || title, id || undefined);
   const data = {
@@ -88,9 +108,16 @@ export async function saveProgram(_state: ActionState, fd: FormData): Promise<Ac
     featured: flag(fd, "featured"),
     sortOrder: intOr(fd, "sortOrder"),
   };
-  const saved = id
-    ? await prisma.program.update({ where: { id }, data })
-    : await prisma.program.create({ data });
+  const saved = await prisma.$transaction(async (tx) => {
+    const row = id ? await tx.program.update({ where: { id }, data }) : await tx.program.create({ data });
+    await tx.programImage.deleteMany({ where: { programId: row.id } });
+    if (photos.length) {
+      await tx.programImage.createMany({
+        data: photos.map((photo, index) => ({ programId: row.id, image: photo.image, caption: photo.caption, sortOrder: index })),
+      });
+    }
+    return row;
+  });
   await logAudit(user, id ? "update" : "create", "Program", saved.id, title);
   touch();
   redirect("/admin/programs");

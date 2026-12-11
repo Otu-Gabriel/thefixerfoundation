@@ -14,7 +14,7 @@ const links = [
   { href: "/stories", label: "Stories" },
   { href: "/impact", label: "Impact" },
   { href: "/events", label: "Events" },
-  { href: "/accountability", label: "Accountability" },
+  // { href: "/accountability", label: "Accountability" },
 ];
 
 const more = [
@@ -22,7 +22,7 @@ const more = [
   { href: "/campaigns", label: "Campaigns" },
   { href: "/partners", label: "Partners" },
   { href: "/gallery", label: "Gallery" },
-  { href: "/team", label: "Team" },
+  // { href: "/team", label: "Team" },
   { href: "/faq", label: "FAQ" },
   { href: "/contact", label: "Contact" },
 ];

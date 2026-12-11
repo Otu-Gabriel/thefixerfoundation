@@ -106,6 +106,16 @@ model Program {
   sortOrder Int           @default(0)
   createdAt DateTime      @default(now())
   updatedAt DateTime      @updatedAt
+  images    ProgramImage[]
+}
+
+model ProgramImage {
+  id        String  @id @default(cuid())
+  programId String
+  program   Program @relation(fields: [programId], references: [id], onDelete: Cascade)
+  image     String
+  caption   String  @default("")
+  sortOrder Int     @default(0)
 }
 
 model Story {

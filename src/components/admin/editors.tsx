@@ -1,11 +1,12 @@
-import type { Campaign, Event, Program, Story, TeamMember } from "@prisma/client";
+import type { Campaign, Event, Program, ProgramImage, Story, TeamMember } from "@prisma/client";
 import { Editor } from "@/components/admin/editor";
 import { ImageField } from "@/components/admin/image-field";
+import { ProgramPhotos } from "@/components/admin/program-photos";
 import { AreaField, Check, PublishSelect, TextField } from "@/components/admin/ui";
 import { pesewasToCedisInput, toAccraInput } from "@/lib/format";
 import { saveCampaign, saveEvent, saveProgram, saveStory, saveTeam } from "@/server/actions/content";
 
-export function ProgramEditor({ item }: { item?: Program | null }) {
+export function ProgramEditor({ item }: { item?: (Program & { images?: ProgramImage[] }) | null }) {
   return (
     <Editor action={saveProgram}>
       <input type="hidden" name="id" value={item?.id ?? ""} />
@@ -13,7 +14,8 @@ export function ProgramEditor({ item }: { item?: Program | null }) {
       <TextField label="Link name" name="slug" defaultValue={item?.slug} placeholder="Filled from the title if you leave it blank" />
       <TextField label="Summary" name="summary" defaultValue={item?.summary} required />
       <AreaField label="Body" name="body" defaultValue={item?.body} rows={8} />
-      <ImageField name="image" defaultValue={item?.image ?? ""} />
+      <ImageField name="image" label="Main photo" defaultValue={item?.image ?? ""} />
+      <ProgramPhotos initial={(item?.images ?? []).map((photo) => ({ url: photo.image, caption: photo.caption }))} />
       <div className="grid gap-4 sm:grid-cols-2">
         <TextField label="Location" name="location" defaultValue={item?.location} />
         <TextField label="Category" name="category" defaultValue={item?.category ?? "Youth"} />
